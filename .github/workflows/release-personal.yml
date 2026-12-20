@@ -1,0 +1,72 @@
+name: Release APK
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platform-tools ndk;28.2.13676358"
+
+      - name: Write signing config
+        run: |
+          cat >> local.properties <<PROPS
+          storeFile=${{ github.workspace }}/release.jks
+          storePassword=agora123456
+          keyAlias=agora
+          keyPassword=agora123456
+          PROPS
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Fetch sherpa-onnx AAR
+        run: bash ./.github/fetch-sherpa-aar.sh
+
+      - name: Build PRoot runtime
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
+          chmod +x ./build-proot.sh
+          ./build-proot.sh
+
+      - name: Build signed release APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assemblePlayRelease
+
+      - name: Publish as latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/play/release/*.apk agora-latest.apk
+          TAG=apk-latest
+          gh release delete "$TAG" --cleanup-tag -y >/dev/null 2>&1 || true
+          gh release create "$TAG" agora-latest.apk \
+            --title "Agora signed build" \
+            --notes "Commit $(git rev-parse --short HEAD), built $(date -u +%FT%TZ)"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agora-release
+          path: app/build/outputs/apk/play/release/*.apk
