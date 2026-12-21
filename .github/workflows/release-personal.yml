@@ -53,13 +53,13 @@ jobs:
       - name: Build signed release APK
         run: |
           chmod +x ./gradlew
-          ./gradlew assemblePlayRelease
+          ./gradlew assembleFdroidRelease
 
       - name: Publish as latest release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/play/release/*.apk agora-latest.apk
+          cp app/build/outputs/apk/fdroid/release/*.apk agora-latest.apk
           TAG=apk-latest
           gh release delete "$TAG" --cleanup-tag -y >/dev/null 2>&1 || true
           gh release create "$TAG" agora-latest.apk \
@@ -69,4 +69,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: agora-release
-          path: app/build/outputs/apk/play/release/*.apk
+          path: app/build/outputs/apk/fdroid/release/*.apk
