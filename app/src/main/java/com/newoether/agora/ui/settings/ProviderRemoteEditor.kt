@@ -153,6 +153,7 @@ internal fun ProviderRemoteEditor(
     var saving by remember { mutableStateOf(false) }
     var showKeyDialog by remember { mutableStateOf<ApiKeyEntry?>(null) }
     var showDeleteKeyConfirm by remember { mutableStateOf<ApiKeyEntry?>(null) }
+    var showKeysUnreadableDialog by remember { mutableStateOf(false) }
 
     val guardedBack = rememberUnsavedChangesBack(
         hasUnsavedChanges = draft != start,
@@ -186,6 +187,7 @@ internal fun ProviderRemoteEditor(
                 ProviderEditorCommitResult.SAVED -> onSaved()
                 ProviderEditorCommitResult.NAME_CONFLICT -> nameError = true
                 ProviderEditorCommitResult.URL_REQUIRED -> urlError = true
+                ProviderEditorCommitResult.KEYS_UNREADABLE -> showKeysUnreadableDialog = true
                 ProviderEditorCommitResult.MISSING,
                 ProviderEditorCommitResult.FAILED ->
                     notify(saveFailed)
@@ -388,6 +390,31 @@ internal fun ProviderRemoteEditor(
                 ) { Text(stringResource(R.string.provider_delete)) }
             },
             dismissButton = { TextButton(onClick = { showDeleteKeyConfirm = null }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+
+    // The stored key blob is undecryptable (for example after restoring app data from another
+    // installation). Every save fails closed until the user explicitly discards the dead keys;
+    // the retry re-commits the untouched draft, which now writes a fresh envelope.
+    if (showKeysUnreadableDialog) {
+        AlertDialog(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+            onDismissRequest = { showKeysUnreadableDialog = false },
+            title = { Text(stringResource(R.string.provider_keys_unreadable_title), fontWeight = FontWeight.Bold) },
+            text = { Text(stringResource(R.string.provider_keys_unreadable_text)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        showKeysUnreadableDialog = false
+                        scope.launch {
+                            viewModel.customModelConfiguration.discardUnreadableProviderKeys()
+                            save()
+                        }
+                    },
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                ) { Text(stringResource(R.string.provider_keys_discard)) }
+            },
+            dismissButton = { TextButton(onClick = { showKeysUnreadableDialog = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }

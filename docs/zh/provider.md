@@ -28,7 +28,7 @@ OpenAI 和 ChatGPT Account 会在同一对话的普通轮次和工具调用中�
 
 同一提供商可保存多个命名 API Key。选择某个 Key 旁的单选按钮即可将其设为该提供商的活动 Key；各 Key 可独立添加、编辑和删除。
 
-API Key 保存在偏好设置而非 Room 对话数据库中。`SecretCrypto` 通常使用 Android Keystore AES-256-GCM 封装；旧明文仍可读取，加密失败时会为避免丢失数据而回退为明文。请求只会在需要时把活动凭据发送到已配置目的地。实际服务器由 Base URL 决定，请仔细核对自定义端点。
+API Key 保存在偏好设置而非 Room 对话数据库中。`SecretCrypto` 通常使用 Android Keystore AES-256-GCM 封装；旧明文仍可读取，加密失败时会为避免丢失数据而回退为明文。Keystore 密钥不属于任何备份：从其他安装恢复应用数据会使已存储的 Key 永久无法解密。此时保存提供商会提示丢弃无法读取的 Key 以继续编辑；丢弃的 Key 无法恢复，需要重新输入。请求只会在需要时把活动凭据发送到已配置目的地。实际服务器由 Base URL 决定，请仔细核对自定义端点。
 
 ## Anthropic 缓存
 

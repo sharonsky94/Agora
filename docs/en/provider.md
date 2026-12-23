@@ -22,7 +22,7 @@ A custom endpoint can use an OpenAI-compatible, Google, or Anthropic protocol. C
 
 A provider can store multiple named API keys. Select the radio button beside one key to make it active for that provider. Keys can be added, edited, or deleted independently.
 
-API keys are stored in preferences rather than the Room conversation database. `SecretCrypto` normally applies an Android Keystore AES-256-GCM envelope, but legacy plaintext remains readable and encryption failure falls back to plaintext rather than losing the value. Requests send the active credential only to the configured destination when needed. Because the Base URL determines the server contacted, verify custom endpoints carefully.
+API keys are stored in preferences rather than the Room conversation database. `SecretCrypto` normally applies an Android Keystore AES-256-GCM envelope, but legacy plaintext remains readable and encryption failure falls back to plaintext rather than losing the value. Keystore keys are not part of any backup: restoring app data from another installation can leave the stored keys permanently undecryptable. A Provider save then offers to discard the unreadable keys so editing can continue; discarded keys cannot be recovered and must be entered again. Requests send the active credential only to the configured destination when needed. Because the Base URL determines the server contacted, verify custom endpoints carefully.
 
 ## OpenAI prompt caching
 

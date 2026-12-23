@@ -496,6 +496,9 @@
     <string name="provider_cache_duration">캐시 유지 시간</string>
     <string name="provider_cache_duration_desc">캐시된 프롬프트를 재사용할 수 있는 시간</string>
     <string name="provider_save_failed">제공자 설정을 저장하지 못했습니다</string>
+    <string name="provider_keys_unreadable_title">저장된 키를 읽을 수 없음</string>
+    <string name="provider_keys_unreadable_text">이 기기에 저장된 제공자 키를 더 이상 복호화할 수 없습니다. 다른 설치본에서 앱 데이터를 복원한 후 발생할 수 있습니다. Keystore 키는 백업에 포함되지 않기 때문입니다. 키를 복구할 수 없습니다. 폐기하고 다시 입력하시겠습니까?</string>
+    <string name="provider_keys_discard">키 폐기</string>
     <string name="provider_custom_entry_desc">OpenAI, Anthropic 또는 Google 호환 엔드포인트</string>
     <string name="provider_remove_title">%1$s을(를) 제거할까요?</string>
     <string name="provider_remove_text">설정은 유지됩니다. 다시 추가하면 복원됩니다.</string>

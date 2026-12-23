@@ -501,6 +501,9 @@
     <string name="provider_cache_duration">快取時長</string>
     <string name="provider_cache_duration_desc">已快取提示詞可重複使用的時間</string>
     <string name="provider_save_failed">儲存服務商設定失敗</string>
+    <string name="provider_keys_unreadable_title">儲存的金鑰無法讀取</string>
+    <string name="provider_keys_unreadable_text">此裝置上儲存的服务商金鑰已無法解密。從其他安裝恢復應用資料後可能出現這種情況，因為 Keystore 金鑰不屬於任何備份。金鑰無法恢復。是否丟棄並重新輸入？</string>
+    <string name="provider_keys_discard">丟棄金鑰</string>
     <string name="provider_custom_entry_desc">相容 OpenAI、Anthropic 或 Google 的端點</string>
     <string name="provider_remove_title">移除 %1$s？</string>
     <string name="provider_remove_text">設定會保留，重新新增即可恢復。</string>

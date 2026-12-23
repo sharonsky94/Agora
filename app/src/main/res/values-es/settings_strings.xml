@@ -496,6 +496,9 @@
     <string name="provider_cache_duration">Duración de la caché</string>
     <string name="provider_cache_duration_desc">Cuánto tiempo se pueden reutilizar las instrucciones en caché</string>
     <string name="provider_save_failed">No se pudo guardar la configuración del proveedor</string>
+    <string name="provider_keys_unreadable_title">Claves guardadas ilegibles</string>
+    <string name="provider_keys_unreadable_text">Las claves del proveedor guardadas en este dispositivo ya no se pueden descifrar. Puede ocurrir al restaurar datos de la app desde otra instalación, porque las claves de Keystore no forman parte de ninguna copia de seguridad. No se pueden recuperar. ¿Descartarlas e ingresarlas de nuevo?</string>
+    <string name="provider_keys_discard">Descartar claves</string>
     <string name="provider_custom_entry_desc">Endpoint compatible con OpenAI, Anthropic o Google</string>
     <string name="provider_remove_title">¿Quitar %1$s?</string>
     <string name="provider_remove_text">La configuración se conserva. Vuelve a añadirlo para restaurarla.</string>

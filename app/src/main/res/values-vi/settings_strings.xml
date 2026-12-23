@@ -496,6 +496,9 @@
     <string name="provider_cache_duration">Thời hạn lưu đệm</string>
     <string name="provider_cache_duration_desc">Khoảng thời gian có thể tái sử dụng lời nhắc đã lưu đệm</string>
     <string name="provider_save_failed">Không lưu được cài đặt nhà cung cấp</string>
+    <string name="provider_keys_unreadable_title">Không đọc được khóa đã lưu</string>
+    <string name="provider_keys_unreadable_text">Các khóa nhà cung cấp lưu trên thiết bị này không còn giải mã được. Điều này có thể xảy ra sau khi khôi phục dữ liệu ứng dụng từ một bản cài đặt khác, vì khóa Keystore không nằm trong bất kỳ bản sao lưu nào. Không thể khôi phục khóa. Xóa và nhập lại khóa?</string>
+    <string name="provider_keys_discard">Xóa khóa</string>
     <string name="provider_custom_entry_desc">Endpoint tương thích OpenAI, Anthropic hoặc Google</string>
     <string name="provider_remove_title">Xóa %1$s?</string>
     <string name="provider_remove_text">Cấu hình vẫn được giữ lại. Thêm lại để khôi phục.</string>

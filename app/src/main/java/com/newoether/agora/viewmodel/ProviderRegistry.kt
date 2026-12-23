@@ -351,6 +351,15 @@ class ProviderRegistry(
         return result
     }
 
+    /**
+     * Discards stored Provider keys the Keystore can no longer decrypt. Data restored from
+     * another installation can leave the key blob permanently unreadable, which would block
+     * every Provider save; the editor offers this reset only after explicit user confirmation.
+     */
+    suspend fun discardUnreadableProviderKeys() {
+        settings.settingsManager.providerEditorStore.discardUnreadableKeys()
+    }
+
     fun deleteCustom(name: String) {
         if (!CustomProviderNamePolicy.isAllowed(name)) return
         providers.remove(name)

@@ -496,6 +496,9 @@
     <string name="provider_cache_duration">Duração do cache</string>
     <string name="provider_cache_duration_desc">Por quanto tempo os prompts em cache podem ser reutilizados</string>
     <string name="provider_save_failed">Não foi possível salvar as configurações do provedor</string>
+    <string name="provider_keys_unreadable_title">Chaves armazenadas ilegíveis</string>
+    <string name="provider_keys_unreadable_text">As chaves do provedor armazenadas neste dispositivo não podem mais ser descriptografadas. Isso pode acontecer ao restaurar dados do app de outra instalação, pois as chaves do Keystore não fazem parte de nenhum backup. Não é possível recuperá-las. Descartar e inseri-las novamente?</string>
+    <string name="provider_keys_discard">Descartar chaves</string>
     <string name="provider_custom_entry_desc">Endpoint compatível com OpenAI, Anthropic ou Google</string>
     <string name="provider_remove_title">Remover %1$s?</string>
     <string name="provider_remove_text">As configurações são mantidas. Adicione novamente para restaurá-las.</string>

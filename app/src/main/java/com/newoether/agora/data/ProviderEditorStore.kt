@@ -26,7 +26,7 @@ data class ProviderEditorDraft(
     val activeKeyId: String?,
 )
 
-enum class ProviderEditorCommitResult { SAVED, NAME_CONFLICT, URL_REQUIRED, MISSING, FAILED }
+enum class ProviderEditorCommitResult { SAVED, NAME_CONFLICT, URL_REQUIRED, MISSING, KEYS_UNREADABLE, FAILED }
 
 /**
  * Draft for the Add Provider editor. Prompt cache starts enabled, matching
@@ -67,6 +67,21 @@ internal class ProviderEditorStore(
         return result
     }
 
+    /**
+     * Discards the stored API-key blob and its active-key markers after the user explicitly
+     * confirmed they are unreadable. Android Keystore keys die with an uninstall, so data
+     * restored from another installation (for example via a backup tool) can leave
+     * [API_KEYS_JSON] permanently undecryptable; [apply] then fails closed and every Provider
+     * save is blocked. This reset is the escape hatch, and it is destructive by design: the
+     * keys cannot be recovered and must be entered again.
+     */
+    suspend fun discardUnreadableKeys() {
+        dataStore.edit { prefs ->
+            prefs.remove(API_KEYS_JSON)
+            prefs.remove(ACTIVE_API_KEY_IDS_JSON)
+        }
+    }
+
     private fun MutablePreferences.createInPlace(draft: ProviderEditorDraft): ProviderEditorCommitResult {
         val name = draft.name.trim()
         val customs = runCatching {
@@ -82,7 +97,7 @@ internal class ProviderEditorStore(
         val storedKeysReadable = this[API_KEYS_JSON]?.let { raw ->
             runCatching { json.decodeFromString<List<ApiKeyEntry>>(SecretCrypto.decrypt(raw)) }.isSuccess
         } ?: true
-        if (!storedKeysReadable) return ProviderEditorCommitResult.FAILED
+        if (!storedKeysReadable) return ProviderEditorCommitResult.KEYS_UNREADABLE
         val created = CustomProviderConfig(
             name = name,
             protocol = draft.protocol ?: CustomEndpointProtocol.OPENAI,
@@ -115,11 +130,13 @@ internal class ProviderEditorStore(
         val url = draft.baseUrl.trim()
         if (custom != null && url.isBlank()) return ProviderEditorCommitResult.URL_REQUIRED
         if (draft.cacheTtl != "5m" && draft.cacheTtl != "1h") return ProviderEditorCommitResult.FAILED
-        // Undecodable keys are never overwritten: failing closed keeps the encrypted blob intact.
+        // Undecodable keys are never overwritten silently: report KEYS_UNREADABLE so the editor
+        // can offer an explicit, user-confirmed reset. The blob stays intact until that choice,
+        // but a save is no longer blocked forever by one dead envelope.
         val allKeys = this[API_KEYS_JSON]?.let { raw ->
             runCatching {
                 json.decodeFromString<List<ApiKeyEntry>>(SecretCrypto.decrypt(raw))
-            }.getOrNull() ?: return ProviderEditorCommitResult.FAILED
+            }.getOrNull() ?: return ProviderEditorCommitResult.KEYS_UNREADABLE
         }.orEmpty()
 
         // Membership is fixed before credentials change; a legacy-derived list would otherwise
