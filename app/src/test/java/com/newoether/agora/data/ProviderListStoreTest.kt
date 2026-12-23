@@ -320,7 +320,7 @@ class ProviderListStoreTest {
 
         val result = editor.create(draft(name = "Relay", baseUrl = "https://relay.example/v1"))
 
-        assertEquals(ProviderEditorCommitResult.FAILED, result)
+        assertEquals(ProviderEditorCommitResult.KEYS_UNREADABLE, result)
         assertEquals(before, dataStore.data.first())
     }
 
