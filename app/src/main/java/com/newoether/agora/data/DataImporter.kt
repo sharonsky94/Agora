@@ -165,13 +165,14 @@ class DataImporter(
         val memoryCount: Int = 0,
         val systemPromptCount: Int = 0,
         val settingsPresent: Boolean = false,
-        val apiKeysPresent: Boolean = false
+        val apiKeysPresent: Boolean = false,
+        val embeddingsPresent: Boolean = false
     ) {
         val hasConversationGraph: Boolean
             get() = conversationCount > 0 || taskCount > 0
         val hasImportableData: Boolean
             get() = hasConversationGraph || memoryCount > 0 || systemPromptCount > 0 ||
-                settingsPresent || apiKeysPresent
+                settingsPresent || apiKeysPresent || embeddingsPresent
         val isSupportedVersion: Boolean
             get() = NativeBackupFormat.isSupported(manifest.version)
     }
@@ -224,6 +225,7 @@ class DataImporter(
         val memoryCount = archive.names().count { it.startsWith("memories/") }
         val settingsPresent = archive.has(NativeBackupFormat.SETTINGS_ENTRY)
         val apiKeysPresent = archive.has(NativeBackupFormat.SECRETS_ENTRY)
+        val embeddingsPresent = archive.has(NativeBackupFormat.EMBEDDINGS_ENTRY)
 
         try {
             if (manifest.version >= 5) {
@@ -257,7 +259,8 @@ class DataImporter(
             memoryCount = memoryCount,
             systemPromptCount = systemPromptCount,
             settingsPresent = settingsPresent,
-            apiKeysPresent = apiKeysPresent
+            apiKeysPresent = apiKeysPresent,
+            embeddingsPresent = embeddingsPresent
         )
     }
 
@@ -478,6 +481,7 @@ class DataImporter(
                 val convDecision = decisions[DataExporter.ExportCategory.CONVERSATIONS]
                 val memDecision = decisions[DataExporter.ExportCategory.MEMORIES]
                 val settingsDecision = decisions[DataExporter.ExportCategory.SETTINGS]
+                val embeddingsDecision = decisions[DataExporter.ExportCategory.EMBEDDINGS]
                 val allowLegacySecrets =
                     manifest.version < NativeBackupFormat.SEPARATE_SECRETS_SINCE_VERSION &&
                         keysDecision != null &&
@@ -758,6 +762,19 @@ class DataImporter(
                         apiKeysImported = true
                     } catch (error: Exception) {
                         errors += "API keys: ${error.localizedMessage ?: "Unknown error"}"
+                    }
+                    step()
+                }
+
+                if (embeddingsDecision != null && embeddingsDecision != ImportStrategy.SKIP) {
+                    try {
+                        val data = opened[NativeBackupFormat.EMBEDDINGS_ENTRY]
+                            ?: error("${NativeBackupFormat.EMBEDDINGS_ENTRY} is missing")
+                        NativeBackupEmbeddings.restore(data, database, settingsManager, embeddingsDecision)
+                    } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                        throw cancelled
+                    } catch (error: Exception) {
+                        errors += "Embeddings: ${error.localizedMessage ?: "Unknown error"}"
                     }
                     step()
                 }

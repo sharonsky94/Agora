@@ -48,6 +48,20 @@ class DataImporterPreviewTest {
     private fun manifest(version: Int) = """{"agora_export_version":$version}"""
 
     @Test
+    fun previewReportsTheEmbeddingsEntry() {
+        val archive = archive(
+            "embeddings-preview.zip",
+            mapOf(
+                NativeBackupFormat.MANIFEST_ENTRY to manifest(NativeBackupFormat.CURRENT_VERSION),
+                NativeBackupFormat.EMBEDDINGS_ENTRY to """{"version":1}""",
+            ),
+        )
+        val preview = importer().preview(archive)
+        assertTrue(preview.embeddingsPresent)
+        assertTrue(preview.hasImportableData)
+    }
+
+    @Test
     fun v5PreviewCountsConversationsFromIndexWithoutReadingItems() {
         val one = NativeBackupFormat.conversationEntry("c1")
         val two = NativeBackupFormat.conversationEntry("c2")

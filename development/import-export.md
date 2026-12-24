@@ -18,6 +18,7 @@ the exact development boundary. Current explicit user requirements override olde
 - `PortableSettingsArchive` is the only allowlist for portable `settings.json` fields.
 - `SettingsManager.resetPortableSettingsForImport` is the exact Settings `REPLACE` reset boundary.
 - `NativeBackupSecretsPolicy` is the only owner of opt-in secret capture and restoration.
+- `NativeBackupEmbeddings` is the only owner of the optional embeddings category: payload capture, validation, and restoration.
 - Conversation, attachment, Memory, Skill, System Prompt, and custom-font owners retain their normal
   persistence and conflict rules during transport; import/export does not create shadow stores.
 - Unreadable conversation or draft image, video, PDF, and file references remain in their original
@@ -88,7 +89,7 @@ The native format is a ZIP containing `manifest.json`. The manifest records
 `agora_export_version`, app version, export time, selected category keys, and whether a secret payload
 is present. Current code writes version 6 and accepts versions 1 through 6. Version 6 retains the
 version 5 per-conversation layout and adds optional message `sourceJson`. An unsupported version is
-rejected before category restoration.
+rejected before category restoration. The optional `embeddings` category and its `embeddings.json` entry were added within version 6; archives without the entry import exactly as before.
 
 | Category | Stable payload boundary |
 | --- | --- |
@@ -97,6 +98,7 @@ rejected before category restoration.
 | `system_prompts` | `system_prompts.json`. The active prompt reference remains a portable Settings field and is resolved against imported/current prompt identity. |
 | `settings` | `settings.json` containing only the allowlist below, plus `custom_font/font` when the selected custom font is readable. |
 | `api_keys` | Plain JSON `api_keys.json`, emitted only when the API Keys category and explicit include-secrets choice are both active. |
+| `embeddings` | Optional `embeddings.json`: current embedding vectors (base64) and the semantic-index metadata that keeps them valid (ledger rows, sources, conversations, and model-conversation counts). Scheduled automatic backups never select it; only an explicit export choice adds it. Model files are never exported; embedding model settings travel in `settings.json`. |
 
 The archive never treats a manifest category as proof that its payload is valid. Missing, malformed,
 or incompatible entries produce category errors without reinterpreting another entry as a fallback.
@@ -212,7 +214,7 @@ The following JSON field names are the complete current portable allowlist.
 | Title generation | `titleGenerationEnabled`, `titleGenerationModel`, `titleGenerationPrompt`, `titleGenerationNotificationsEnabled` |
 | Tool access | `accessPastConversations`, `accessSavedMemories`, `accessActiveMemory`, `accessSkills`, `todoEnabled`, `goalEnabled`, `planAfterCompact`, `subagentToolsEnabled`, `subagentDeleteEnabled`, `subagentMaxTotal`, `subagentMaxConcurrent`, `subagentEnabledModels`, `subagentRecommendedModel`, `subagentCapsuleDisplayMode` |
 | Interaction | `askUserEnabled`, `askUserTimeoutMinutes` |
-| Search and embedding | `ragSearchEnabled`, `modelSearchMethod`, `manualSearchMethod`, `remoteEmbeddingModels`, `activeRemoteEmbeddingModelId`, `searchContextWindow`, `searchMatchLimit`, `ragThreshold`, `autoCacheEnabled`, `showUncachedNotification` |
+| Search and embedding | `ragSearchEnabled`, `modelSearchMethod`, `manualSearchMethod`, `remoteEmbeddingModels`, `activeRemoteEmbeddingModelId`, `localEmbeddingModels`, `activeLocalEmbeddingModelId`, `searchContextWindow`, `searchMatchLimit`, `ragThreshold`, `autoCacheEnabled`, `showUncachedNotification` |
 | Language, Web Search, and image generation | `appLanguage`, `webSearchEnabled`, `webSearchProvider`, `webSearchNumResults`, `webSearchBaseUrl`, `imageGenEnabled`, `imageGenModel`, `imageGenSize`, `autoUpdateCheck` |
 | Image quality | `imageQualityMode`, `imageQualityMaxLongEdge`, `imageQualityJpegQuality` |
 | Image transcription | `imageTranscriptionEnabled`, `imageTranscriptionEnabledModels`, `imageTranscriptionModel`, `imageTranscriptionBatchSize`, `imageTranscriptionPrompt` |

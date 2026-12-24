@@ -52,7 +52,8 @@ class DataExporter(
         MEMORIES("memories"),
         SYSTEM_PROMPTS("system_prompts"),
         SETTINGS("settings"),
-        API_KEYS("api_keys");
+        API_KEYS("api_keys"),
+        EMBEDDINGS("embeddings");
 
         companion object {
             fun fromManifestKey(key: String): ExportCategory? =
@@ -773,6 +774,9 @@ class DataExporter(
                 Json.encodeToStream(keys, zip)
                 zip.closeArchiveEntry()
                 step()
+            }
+            if (ExportCategory.EMBEDDINGS in categories) {
+                NativeBackupEmbeddings.write(zip, context) { advance(it) }
             }
 
                 zip.finish()

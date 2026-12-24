@@ -131,6 +131,8 @@
     <string name="export_category_settings">Cài đặt</string>
     <string name="export_category_api_keys">Thông tin xác thực và bí mật</string>
     <string name="export_api_keys_warning">Khóa API, mật khẩu và tiêu đề xác thực tùy chỉnh sẽ được xuất dưới dạng văn bản thuần. Chỉ bật nếu bạn tin tưởng nơi lưu trữ.</string>
+    <string name="export_category_embeddings">Embedding đã tính</string>
+    <string name="export_embeddings_warning">Véc-tơ embedding và siêu dữ liệu chỉ mục ngữ nghĩa sẽ được xuất. Tệp lưu trữ tăng đáng kể; tệp mô hình không được bao gồm.</string>
     <string name="export_button">Xuất</string>
     <string name="exporting_label">Đang xuất…</string>
     <string name="export_success">Xuất dữ liệu thành công.</string>
@@ -324,7 +326,8 @@
     <string name="shell_confirm_setting_desc">Hỏi trước khi trợ lý chạy lệnh hoặc ghi tệp, kể cả trong hộp cát Linux cục bộ</string>
     <string name="shell_confirm_detail_truncated">Bản xem trước đã rút gọn; toàn bộ nội dung sẽ được ghi.</string>
     <string name="shell_confirm_notification_channel">Phê duyệt lệnh</string>
-    <string name="shell_confirm_notification_desc">Yêu cầu cho phép hoặc từ chối lệnh từ xa khi Agora chạy ngầm</string>
+    <string name="shell_confirm_notification_desc">Yêu cầu cho phép hoặc từ chối lệnh từ xa khi Agora chạy ngầm</string>
+
     <string name="ask_user_title">Trợ lý đang hỏi</string>
     <string name="ask_user_send">Gửi</string>
     <string name="ask_user_next">Tiếp</string>
@@ -426,7 +429,8 @@
     <string name="thinking_segment_display_card">Thẻ</string>
     <string name="thinking_segment_display_bottom_sheet">Bảng dưới</string>
     <string name="thinking_segments_title">Phân đoạn suy luận</string>
-    <string name="context_usage_messages">~%1$s / %2$s token</string>
+    <string name="context_usage_messages">~%1$s / %2$s token</string>
+
     <string name="context_part_system">Lời nhắc hệ thống</string>
     <string name="context_part_tools">Công cụ</string>
     <string name="context_part_messages">Tin nhắn</string>

@@ -113,6 +113,36 @@ class EmbeddingSettingsArchiveTest {
     }
 
     @Test
+    fun mergeImportsArchiveLocalModelsAndSelectsTheImportedActiveLocal() = runTest {
+        withSettings { manager ->
+            manager.saveEmbeddingModels(listOf(local, remote))
+            manager.setActiveEmbeddingModelId(remote.id)
+            val importedLocal = local.copy(id = "incoming-local", name = "Imported local",
+                localFilePath = "/incoming/models.gguf")
+            val archive = JsonObject(mapOf(
+                "localEmbeddingModels" to json.encodeToJsonElement(listOf(importedLocal)),
+                "activeLocalEmbeddingModelId" to JsonPrimitive(importedLocal.id),
+            ))
+            restore(manager, archive, replace = false)
+            assertEquals(listOf(local, importedLocal, remote), manager.embeddingModels.first())
+            assertEquals(importedLocal.id, manager.activeEmbeddingModelId.first())
+        }
+    }
+
+    @Test
+    fun replaceWithLocalPayloadDropsTargetLocalModelsAbsentFromTheArchive() = runTest {
+        withSettings { manager ->
+            manager.saveEmbeddingModels(listOf(local, remote))
+            manager.setActiveEmbeddingModelId(local.id)
+            val archive = JsonObject(mapOf(
+                "localEmbeddingModels" to json.encodeToJsonElement(emptyList<EmbeddingModelConfig>()),
+            ))
+            restore(manager, archive, replace = true)
+            assertFalse(manager.embeddingModels.first().any { it.type == EmbeddingModelType.LOCAL })
+        }
+    }
+
+    @Test
     fun localActiveSelectionSurvivesMergeReplaceAndExplicitRemoteClear() = runTest {
         withSettings { manager ->
             manager.saveEmbeddingModels(listOf(local, remote))
@@ -128,17 +158,21 @@ class EmbeddingSettingsArchiveTest {
     }
 
     @Test
-    fun structuralExportExcludesLocalPathsSecretsAndConversationMetadata() = runTest {
+    fun structuralExportPortabilizesLocalModelsButExcludesSecretsAndConversationMetadata() = runTest {
         withSettings { manager ->
             manager.saveEmbeddingModels(listOf(local, remote.copy(localFilePath = "/device/stale.gguf")))
             manager.setActiveEmbeddingModelId(local.id)
             val exported = PortableSettingsArchive.toJsonObject(manager, false)
             assertEquals(JsonNull, exported["activeRemoteEmbeddingModelId"])
+            assertEquals(JsonPrimitive(local.id), exported["activeLocalEmbeddingModelId"])
             val models = json.decodeFromJsonElement<List<EmbeddingModelConfig>>(
                 exported.getValue("remoteEmbeddingModels"),
             )
             assertEquals(listOf(remote.copy(remoteApiKey = "", localFilePath = "")), models)
-            assertFalse(exported.toString().contains("/device/"))
+            val exportedLocal = json.decodeFromJsonElement<List<EmbeddingModelConfig>>(
+                exported.getValue("localEmbeddingModels"),
+            )
+            assertEquals(listOf(local.copy(remoteApiKey = "")), exportedLocal)
             assertFalse(exported.toString().contains("device-secret"))
             assertFalse(exported.containsKey("todoJson"))
             assertFalse(exported.containsKey("parentConversationId"))

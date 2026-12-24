@@ -131,6 +131,8 @@
     <string name="export_category_settings">Einstellungen</string>
     <string name="export_category_api_keys">Zugangsdaten &amp; Geheimnisse</string>
     <string name="export_api_keys_warning">API-Schlüssel, Passwörter und benutzerdefinierte Authentifizierungsheader werden im Klartext exportiert. Aktiviere dies nur, wenn du dem Ziel vertraust.</string>
+    <string name="export_category_embeddings">Berechnete Embeddings</string>
+    <string name="export_embeddings_warning">Embedding-Vektoren und Metadaten des semantischen Index werden exportiert. Das Archiv wächst deutlich; Modelldateien sind nicht enthalten.</string>
     <string name="export_button">Exportieren</string>
     <string name="exporting_label">Exportieren…</string>
     <string name="export_success">Daten erfolgreich exportiert.</string>
@@ -318,7 +320,8 @@
     <string name="shell_confirm_setting_desc">Nachfragen, bevor der Assistent Befehle ausführt oder Dateien schreibt, auch in der lokalen Linux-Sandbox</string>
     <string name="shell_confirm_detail_truncated">Vorschau gekürzt; der vollständige Inhalt wird geschrieben.</string>
     <string name="shell_confirm_notification_channel">Befehlsgenehmigung</string>
-    <string name="shell_confirm_notification_desc">Fragt an, einen Remote-Befehl zu erlauben oder abzulehnen, während Agora im Hintergrund ist</string>
+    <string name="shell_confirm_notification_desc">Fragt an, einen Remote-Befehl zu erlauben oder abzulehnen, während Agora im Hintergrund ist</string>
+
     <string name="ask_user_title">Der Assistent fragt</string>
     <string name="ask_user_send">Senden</string>
     <string name="ask_user_next">Weiter</string>
@@ -423,7 +426,8 @@
     <string name="thinking_segment_display_card">Karte</string>
     <string name="thinking_segment_display_bottom_sheet">Unteres Dialogfeld</string>
     <string name="thinking_segments_title">Denksegmente</string>
-    <string name="context_usage_messages">~%1$s / %2$s Tokens</string>
+    <string name="context_usage_messages">~%1$s / %2$s Tokens</string>
+
     <string name="context_part_system">System-Prompt</string>
     <string name="context_part_tools">Tools</string>
     <string name="context_part_messages">Nachrichten</string>
