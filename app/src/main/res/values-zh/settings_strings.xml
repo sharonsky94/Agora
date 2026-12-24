@@ -513,6 +513,9 @@
     <string name="provider_cache_duration">缓存时长</string>
     <string name="provider_cache_duration_desc">已缓存提示词可复用的时间</string>
     <string name="provider_save_failed">保存提供商设置失败</string>
+    <string name="provider_keys_unreadable_title">存储的密钥无法读取</string>
+    <string name="provider_keys_unreadable_text">此设备上存储的提供商密钥已无法解密。在从其他安装恢复应用数据后可能出现这种情况，因为 Keystore 密钥不属于任何备份。密钥无法恢复。是否丢弃并重新输入？</string>
+    <string name="provider_keys_discard">丢弃密钥</string>
     <string name="provider_custom_entry_desc">兼容 OpenAI、Anthropic 或 Google 的端点</string>
     <string name="provider_remove_title">移除 %1$s？</string>
     <string name="provider_remove_text">配置会保留，重新添加即可恢复。</string>

@@ -426,7 +426,7 @@ class SemanticIndexMutationSourceContractTest {
         val fingerprint = source("data/database/src/main/kotlin/com/newoether/agora/data/local/SemanticIndexLedger.kt")
             .section("fun semanticSourceFingerprint(", "typealias SemanticModelSnapshot")
         assertTrue(fingerprint.contains("MessageDigest.getInstance(\"SHA-256\")"))
-        assertTrue(fingerprint.contains("text.take(DatabaseConstants.MAX_EMBEDDING_TEXT_LENGTH).toByteArray(Charsets.UTF_8)"))
+        assertTrue(fingerprint.contains("(\"fmt2\\n\" + text.take(DatabaseConstants.MAX_EMBEDDING_TEXT_LENGTH)).toByteArray(Charsets.UTF_8)"))
     }
 
     @Test

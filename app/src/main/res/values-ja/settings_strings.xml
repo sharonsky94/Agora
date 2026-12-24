@@ -496,6 +496,9 @@
     <string name="provider_cache_duration">キャッシュ保持期間</string>
     <string name="provider_cache_duration_desc">キャッシュされたプロンプトを再利用できる期間</string>
     <string name="provider_save_failed">プロバイダー設定を保存できませんでした</string>
+    <string name="provider_keys_unreadable_title">保存済みキーを読み取れません</string>
+    <string name="provider_keys_unreadable_text">このデバイスに保存済みのプロバイダーキーを復号できなくなりました。別のインストールからアプリデータを復元すると発生することがあります。Keystore キーはバックアップに含まれないためです。キーを復元することはできません。破棄して再入力しますか？</string>
+    <string name="provider_keys_discard">キーを破棄</string>
     <string name="provider_custom_entry_desc">OpenAI・Anthropic・Google 互換のエンドポイント</string>
     <string name="provider_remove_title">%1$s を削除しますか？</string>
     <string name="provider_remove_text">設定は保持されます。再度追加すると復元されます。</string>

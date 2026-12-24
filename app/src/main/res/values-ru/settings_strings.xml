@@ -496,6 +496,9 @@
     <string name="provider_cache_duration">Срок хранения кэша</string>
     <string name="provider_cache_duration_desc">Как долго можно повторно использовать кэшированные промпты</string>
     <string name="provider_save_failed">Не удалось сохранить настройки провайдера</string>
+    <string name="provider_keys_unreadable_title">Сохранённые ключи недоступны</string>
+    <string name="provider_keys_unreadable_text">Ключи провайдеров, сохранённые на этом устройстве, больше не расшифровываются. Так бывает после восстановления данных приложения из другой установки: ключи Keystore не входят в резервные копии. Восстановить их нельзя. Сбросить их и ввести заново?</string>
+    <string name="provider_keys_discard">Сбросить ключи</string>
     <string name="provider_custom_entry_desc">Эндпоинт, совместимый с OpenAI, Anthropic или Google</string>
     <string name="provider_remove_title">Убрать %1$s?</string>
     <string name="provider_remove_text">Настройки сохранятся. Добавьте провайдера снова, чтобы восстановить их.</string>

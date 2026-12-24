@@ -496,6 +496,9 @@
     <string name="provider_cache_duration">Durée du cache</string>
     <string name="provider_cache_duration_desc">Durée pendant laquelle les prompts en cache restent réutilisables</string>
     <string name="provider_save_failed">Impossible d\'enregistrer les paramètres du fournisseur</string>
+    <string name="provider_keys_unreadable_title">Clés stockées illisibles</string>
+    <string name="provider_keys_unreadable_text">Les clés du fournisseur stockées sur cet appareil ne peuvent plus être déchiffrées. Cela peut arriver après une restauration de données issue d\'une autre installation, car les clés Keystore ne font partie d\'aucune sauvegarde. Elles sont irrécupérables. Les supprimer et les saisir à nouveau ?</string>
+    <string name="provider_keys_discard">Supprimer les clés</string>
     <string name="provider_custom_entry_desc">Point de terminaison compatible OpenAI, Anthropic ou Google</string>
     <string name="provider_remove_title">Retirer %1$s ?</string>
     <string name="provider_remove_text">La configuration est conservée. Ajoutez-le à nouveau pour la restaurer.</string>

@@ -47,6 +47,10 @@ internal class CustomModelConfigurationController(
     suspend fun createProviderFromEditor(draft: ProviderEditorDraft) =
         mutationMutex.withLock { providers.createEditor(draft) }
 
+    /** Explicit discard of a stored-key blob the Keystore can no longer decrypt. */
+    suspend fun discardUnreadableProviderKeys() =
+        mutationMutex.withLock { providers.discardUnreadableProviderKeys() }
+
     fun updateModel(
         oldModelId: String,
         provider: String,

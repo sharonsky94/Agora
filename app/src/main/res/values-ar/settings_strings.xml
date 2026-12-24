@@ -496,6 +496,9 @@
     <string name="provider_cache_duration">مدة التخزين المؤقت</string>
     <string name="provider_cache_duration_desc">مدة إمكانية إعادة استخدام المطالبات المخزنة مؤقتًا</string>
     <string name="provider_save_failed">تعذّر حفظ إعدادات المزوّد</string>
+    <string name="provider_keys_unreadable_title">المفاتيح المحفوظة غير قابلة للقراءة</string>
+    <string name="provider_keys_unreadable_text">لم يعد بمكن فك تشفير مفاتيح المزوّد المحفوظة على هذا الجهاز. قد يحدث ذلك بعد استعادة بيانات التطبيق من تثبيت آخر، لأن مفاتيح Keystore ليست جزءًا من أي نسخة احتياطية. لا يمكن استعادتها. هل تريد التخلص منها وإدخالها مرة أخرى؟</string>
+    <string name="provider_keys_discard">التخلص من المفاتيح</string>
     <string name="provider_custom_entry_desc">نقطة نهاية متوافقة مع OpenAI أو Anthropic أو Google</string>
     <string name="provider_remove_title">إزالة %1$s؟</string>
     <string name="provider_remove_text">سيتم الاحتفاظ بالإعدادات. أضفه مجددًا لاستعادتها.</string>
