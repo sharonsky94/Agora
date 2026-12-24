@@ -131,6 +131,8 @@
     <string name="export_category_settings">設定</string>
     <string name="export_category_api_keys">認証情報とシークレット</string>
     <string name="export_api_keys_warning">API キー、パスワード、カスタム認証ヘッダーは平文でエクスポートされます。送信先を信頼できる場合のみ有効にしてください。</string>
+    <string name="export_category_embeddings">計算済み埋め込み</string>
+    <string name="export_embeddings_warning">埋め込みベクトルとセマンティックインデックスのメタデータがエクスポートされます。アーカイブは大きくなり、モデルファイルは含まれません。</string>
     <string name="export_button">エクスポート</string>
     <string name="exporting_label">エクスポート中…</string>
     <string name="export_success">データを正常にエクスポートしました。</string>
@@ -318,7 +320,8 @@
     <string name="shell_confirm_setting_desc">アシスタントがコマンドを実行したりファイルを書き込んだりする前に確認する（ローカル Linux サンドボックスを含む）</string>
     <string name="shell_confirm_detail_truncated">プレビューは省略されています。完全な内容が書き込まれます。</string>
     <string name="shell_confirm_notification_channel">コマンドの承認</string>
-    <string name="shell_confirm_notification_desc">Agora がバックグラウンドにある間に、リモートコマンドを許可または拒否するよう尋ねます</string>
+    <string name="shell_confirm_notification_desc">Agora がバックグラウンドにある間に、リモートコマンドを許可または拒否するよう尋ねます</string>
+
     <string name="ask_user_title">アシスタントからの質問</string>
     <string name="ask_user_send">送信</string>
     <string name="ask_user_next">次へ</string>
@@ -423,7 +426,8 @@
     <string name="thinking_segment_display_card">カード</string>
     <string name="thinking_segment_display_bottom_sheet">ボトムシート</string>
     <string name="thinking_segments_title">思考セグメント</string>
-    <string name="context_usage_messages">約 %1$s / %2$s tokens</string>
+    <string name="context_usage_messages">約 %1$s / %2$s tokens</string>
+
     <string name="context_part_system">システムプロンプト</string>
     <string name="context_part_tools">ツール</string>
     <string name="context_part_messages">メッセージ</string>

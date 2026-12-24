@@ -131,6 +131,8 @@
     <string name="export_category_settings">الإعدادات</string>
     <string name="export_category_api_keys">بيانات الاعتماد والأسرار</string>
     <string name="export_api_keys_warning">سيتم تصدير مفاتيح API وكلمات المرور ورؤوس المصادقة المخصصة كنص عادي. فعّل ذلك فقط إذا كنت تثق بالوجهة.</string>
+    <string name="export_category_embeddings">التضمينات المحسوبة</string>
+    <string name="export_embeddings_warning">سيتم تصدير متجهات التضمين وبيانات الفهرس الدلانية الوصفية. يزداد حجم الأرشيف بشكل ملحوظ؛ ملفات النماذج غير مشمولة.</string>
     <string name="export_button">تصدير</string>
     <string name="exporting_label">جارٍ التصدير…</string>
     <string name="export_success">تم تصدير البيانات بنجاح.</string>
@@ -318,7 +320,8 @@
     <string name="shell_confirm_setting_desc">الطلب قبل أن يشغّل المساعد أوامر أو يكتب ملفات، بما في ذلك داخل صندوق Linux المحلي</string>
     <string name="shell_confirm_detail_truncated">المعاينة مبتورة؛ سيتم كتابة المحتوى الكامل.</string>
     <string name="shell_confirm_notification_channel">الموافقة على الأوامر</string>
-    <string name="shell_confirm_notification_desc">يطلب السماح بأمر عن بُعد أو رفضه عندما يكون Agora في الخلفية</string>
+    <string name="shell_confirm_notification_desc">يطلب السماح بأمر عن بُعد أو رفضه عندما يكون Agora في الخلفية</string>
+
     <string name="ask_user_title">المساعد يسأل</string>
     <string name="ask_user_send">إرسال</string>
     <string name="ask_user_next">التالي</string>
@@ -423,7 +426,8 @@
     <string name="thinking_segment_display_card">بطاقة</string>
     <string name="thinking_segment_display_bottom_sheet">لوحة سفلية</string>
     <string name="thinking_segments_title">مقاطع التفكير</string>
-    <string name="context_usage_messages">~%1$s / %2$s tokens</string>
+    <string name="context_usage_messages">~%1$s / %2$s tokens</string>
+
     <string name="context_part_system">مطالبة النظام</string>
     <string name="context_part_tools">الأدوات</string>
     <string name="context_part_messages">الرسائل</string>

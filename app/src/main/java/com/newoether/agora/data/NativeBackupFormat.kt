@@ -34,6 +34,8 @@ internal object NativeBackupFormat {
     const val SECRETS_ENTRY = "api_keys.json"
     const val SYSTEM_PROMPTS_ENTRY = "system_prompts.json"
     const val CUSTOM_FONT_ENTRY = "custom_font/font"
+    /** Optional semantic index state: current embedding vectors plus the metadata keeping them valid. */
+    const val EMBEDDINGS_ENTRY = "embeddings.json"
 
     const val IMAGE_MEDIA_PREFIX = "media/images/"
     const val VIDEO_MEDIA_PREFIX = "media/videos/"

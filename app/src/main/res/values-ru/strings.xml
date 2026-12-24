@@ -131,6 +131,8 @@
     <string name="export_category_settings">Настройки</string>
     <string name="export_category_api_keys">Учетные данные и секреты</string>
     <string name="export_api_keys_warning">API-ключи, пароли и пользовательские заголовки аутентификации будут экспортированы в открытом виде. Включайте, только если доверяете месту назначения.</string>
+    <string name="export_category_embeddings">Вычисленные эмбеддинги</string>
+    <string name="export_embeddings_warning">Будут экспортированы векторы эмбеддингов и метаданные семантического индекса. Архив заметно увеличится; файлы моделей не включаются.</string>
     <string name="export_button">Экспорт</string>
     <string name="exporting_label">Экспорт…</string>
     <string name="export_success">Данные успешно экспортированы.</string>
@@ -318,7 +320,8 @@
     <string name="shell_confirm_setting_desc">Спрашивать перед тем, как ассистент выполнит команды или запишет файлы, включая локальную песочницу Linux</string>
     <string name="shell_confirm_detail_truncated">Предпросмотр сокращён; будет записано полное содержимое.</string>
     <string name="shell_confirm_notification_channel">Подтверждение команд</string>
-    <string name="shell_confirm_notification_desc">Запрашивает разрешение или запрет удалённой команды, пока Agora в фоновом режиме</string>
+    <string name="shell_confirm_notification_desc">Запрашивает разрешение или запрет удалённой команды, пока Agora в фоновом режиме</string>
+
     <string name="ask_user_title">Ассистент спрашивает</string>
     <string name="ask_user_send">Отправить</string>
     <string name="ask_user_next">Далее</string>
@@ -423,7 +426,8 @@
     <string name="thinking_segment_display_card">Карточка</string>
     <string name="thinking_segment_display_bottom_sheet">Нижняя панель</string>
     <string name="thinking_segments_title">Сегменты рассуждений</string>
-    <string name="context_usage_messages">~%1$s / %2$s токенов</string>
+    <string name="context_usage_messages">~%1$s / %2$s токенов</string>
+
     <string name="context_part_system">Системный промпт</string>
     <string name="context_part_tools">Инструменты</string>
     <string name="context_part_messages">Сообщения</string>

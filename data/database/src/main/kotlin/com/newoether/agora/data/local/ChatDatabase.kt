@@ -106,6 +106,7 @@ abstract class ChatDatabase : RoomDatabase() {
     abstract fun maintenanceDebtDao(): MaintenanceDebtDao
     abstract fun semanticIndexDao(): SemanticIndexDao
     abstract fun semanticMetadataDao(): SemanticMetadataDao
+    abstract fun semanticEmbeddingArchiveDao(): SemanticEmbeddingArchiveDao
     abstract fun storageUsageDao(): StorageUsageDao
     abstract fun usageLedgerDao(): UsageLedgerDao
     abstract fun syncHistoryDao(): SyncHistoryDao

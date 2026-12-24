@@ -32,8 +32,10 @@ internal fun ExportDataDialog(
     var exportPrompts by remember { mutableStateOf(true) }
     var exportSettings by remember { mutableStateOf(true) }
     var exportApiKeys by remember { mutableStateOf(false) }
+    var exportEmbeddings by remember { mutableStateOf(false) }
 
-    val anyChecked = exportConversations || exportMemories || exportPrompts || exportSettings || exportApiKeys
+    val anyChecked = exportConversations || exportMemories || exportPrompts || exportSettings ||
+        exportApiKeys || exportEmbeddings
 
     AlertDialog(
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
@@ -51,6 +53,21 @@ internal fun ExportDataDialog(
                     stringResource(R.string.export_category_settings))
                 CheckRow(exportApiKeys, { exportApiKeys = it },
                     stringResource(R.string.export_category_api_keys))
+                CheckRow(exportEmbeddings, { exportEmbeddings = it },
+                    stringResource(R.string.export_category_embeddings))
+                if (exportEmbeddings) {
+                    Spacer(Modifier.height(4.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.Warning, null, modifier = Modifier.size(16.dp),
+                            tint = MaterialTheme.colorScheme.error)
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            stringResource(R.string.export_embeddings_warning),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                    }
+                }
                 if (exportApiKeys) {
                     Spacer(Modifier.height(4.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -74,6 +91,7 @@ internal fun ExportDataDialog(
                     if (exportPrompts) cats.add(DataExporter.ExportCategory.SYSTEM_PROMPTS)
                     if (exportSettings) cats.add(DataExporter.ExportCategory.SETTINGS)
                     if (exportApiKeys) cats.add(DataExporter.ExportCategory.API_KEYS)
+                    if (exportEmbeddings) cats.add(DataExporter.ExportCategory.EMBEDDINGS)
                     onExport(cats, exportApiKeys)
                 }, enabled = anyChecked) {
                 Text(stringResource(R.string.export_button))
@@ -112,6 +130,7 @@ internal fun ImportPreviewDialog(
     var promptStrategy by remember { mutableStateOf(DataImporter.ImportStrategy.MERGE) }
     var settingsStrategy by remember { mutableStateOf(DataImporter.ImportStrategy.MERGE) }
     var keysStrategy by remember { mutableStateOf(DataImporter.ImportStrategy.SKIP) }
+    var embeddingsStrategy by remember { mutableStateOf(DataImporter.ImportStrategy.MERGE) }
 
     AlertDialog(
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
@@ -181,6 +200,11 @@ internal fun ImportPreviewDialog(
                             }
                         }
                     }
+                    if (preview.embeddingsPresent) {
+                        StrategyRow(
+                            stringResource(R.string.export_category_embeddings),
+                            embeddingsStrategy, { embeddingsStrategy = it })
+                    }
                 }
             }
         },
@@ -195,6 +219,9 @@ internal fun ImportPreviewDialog(
                 if (preview.systemPromptCount > 0) decisions[DataExporter.ExportCategory.SYSTEM_PROMPTS] = promptStrategy
                 if (preview.settingsPresent) decisions[DataExporter.ExportCategory.SETTINGS] = settingsStrategy
                 if (preview.apiKeysPresent) decisions[DataExporter.ExportCategory.API_KEYS] = keysStrategy
+                if (preview.embeddingsPresent) {
+                    decisions[DataExporter.ExportCategory.EMBEDDINGS] = embeddingsStrategy
+                }
                 onImport(decisions)
                 },
                 enabled = preview.isSupportedVersion,

@@ -131,6 +131,8 @@
     <string name="export_category_settings">Paramètres</string>
     <string name="export_category_api_keys">Identifiants et secrets</string>
     <string name="export_api_keys_warning">Les clés d\'API, mots de passe et en-têtes d\'authentification personnalisés seront exportés en texte clair. N\'activez cette option que si vous avez confiance en la destination.</string>
+    <string name="export_category_embeddings">Embeddings calculés</string>
+    <string name="export_embeddings_warning">Les vecteurs d\'embedding et les métadonnées de l\'index sémantique seront exportés. L\'archive s\'enrichit sensiblement; les fichiers de modèle ne sont pas inclus.</string>
     <string name="export_button">Exporter</string>
     <string name="exporting_label">Exportation…</string>
     <string name="export_success">Données exportées avec succès.</string>
@@ -318,7 +320,8 @@
     <string name="shell_confirm_setting_desc">Demander avant que l\'assistant n\'exécute des commandes ou n\'écrive des fichiers, y compris dans le bac à sable Linux local</string>
     <string name="shell_confirm_detail_truncated">Aperçu tronqué ; le contenu complet sera écrit.</string>
     <string name="shell_confirm_notification_channel">Approbation des commandes</string>
-    <string name="shell_confirm_notification_desc">Demande à autoriser ou refuser une commande distante pendant qu\'Agora est en arrière-plan</string>
+    <string name="shell_confirm_notification_desc">Demande à autoriser ou refuser une commande distante pendant qu\'Agora est en arrière-plan</string>
+
     <string name="ask_user_title">L\'assistant vous demande</string>
     <string name="ask_user_send">Envoyer</string>
     <string name="ask_user_next">Suivant</string>
@@ -423,7 +426,8 @@
     <string name="thinking_segment_display_card">Carte</string>
     <string name="thinking_segment_display_bottom_sheet">Panneau inférieur</string>
     <string name="thinking_segments_title">Segments de réflexion</string>
-    <string name="context_usage_messages">~%1$s / %2$s jetons</string>
+    <string name="context_usage_messages">~%1$s / %2$s jetons</string>
+
     <string name="context_part_system">Invite système</string>
     <string name="context_part_tools">Outils</string>
     <string name="context_part_messages">Messages</string>

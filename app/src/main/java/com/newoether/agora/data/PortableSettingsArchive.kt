@@ -94,6 +94,15 @@ internal object PortableSettingsArchive {
             .takeIf { activeId -> remoteEmbeddingModels.any { it.id == activeId } }
         putNullableString("activeRemoteEmbeddingModelId", activeEmbeddingId)
 
+        val localEmbeddingModels = sm.embeddingModels.first()
+            .filter { it.type == EmbeddingModelType.LOCAL }
+            .map { it.copy(remoteApiKey = "") }
+        putEncoded("localEmbeddingModels", localEmbeddingModels)
+        putNullableString(
+            "activeLocalEmbeddingModelId",
+            sm.activeEmbeddingModelId.first().takeIf { id -> localEmbeddingModels.any { it.id == id } },
+        )
+
         put("appLanguage", JsonPrimitive(sm.appLanguage.first()))
         put("webSearchEnabled", JsonPrimitive(sm.webSearchEnabled.first()))
         put("webSearchProvider", JsonPrimitive(sm.webSearchProvider.first()))
@@ -355,7 +364,11 @@ internal object PortableSettingsArchive {
         val remoteModelsElement = obj["remoteEmbeddingModels"] ?: obj["embeddingModels"]
         val hasActiveReference = obj.containsKey("activeRemoteEmbeddingModelId") ||
             obj.containsKey("activeEmbeddingModelId")
-        if (remoteModelsElement != null || replace || hasActiveReference) {
+        val localModelsElement = obj["localEmbeddingModels"]
+        val hasActiveLocalReference = obj.containsKey("activeLocalEmbeddingModelId")
+        if (remoteModelsElement != null || replace || hasActiveReference ||
+            localModelsElement != null || hasActiveLocalReference
+        ) {
             val importedRemote = remoteModelsElement
                 ?.let { runCatching { json.decodeFromJsonElement<List<EmbeddingModelConfig>>(it) }.getOrNull() }
                 .orEmpty()
@@ -379,6 +392,11 @@ internal object PortableSettingsArchive {
                 )
             }
             val existingLocal = previousEmbeddingModels.filter { it.type == EmbeddingModelType.LOCAL }
+            val importedLocal = localModelsElement
+                ?.let { runCatching { json.decodeFromJsonElement<List<EmbeddingModelConfig>>(it) }.getOrNull() }
+                .orEmpty()
+                .filter { it.type == EmbeddingModelType.LOCAL }
+                .map { it.copy(remoteApiKey = "") }
             val finalRemote = if (replace) {
                 restoredRemote
             } else {
@@ -387,7 +405,12 @@ internal object PortableSettingsArchive {
                     restoredRemote,
                 ) { it.id }
             }
-            val finalModels = existingLocal + finalRemote
+            val finalLocal = when {
+                localModelsElement == null -> existingLocal
+                replace -> importedLocal
+                else -> mergeById(existingLocal, importedLocal) { it.id }
+            }
+            val finalModels = finalLocal + finalRemote
             sm.saveEmbeddingModels(finalModels)
 
             val requestedActive = when {
@@ -398,8 +421,11 @@ internal object PortableSettingsArchive {
                 else -> null
             }
             val previousActive = sm.activeEmbeddingModelId.first()
+            val requestedLocalActive = obj.nullableString("activeLocalEmbeddingModelId")
+                ?.takeIf { local -> finalLocal.any { it.id == local } }
             val active = requestedActive
                 ?.takeIf { requested -> finalRemote.any { it.id == requested } }
+                ?: requestedLocalActive
                 ?: previousActive.takeIf { previous ->
                     finalModels.any {
                         it.id == previous &&
