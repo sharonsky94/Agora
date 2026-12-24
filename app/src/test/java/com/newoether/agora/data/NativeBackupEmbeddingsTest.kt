@@ -12,7 +12,7 @@ class NativeBackupEmbeddingsTest {
     private val json = Json { ignoreUnknownKeys = true }
 
     private val vector = Base64.getEncoder().encodeToString(
-        byteArrayOf(0, 0, 128, 63, 0, 0, 0, 64),
+        byteArrayOf(1, 2, 3, 4, 5, 6, 7, 8),
     )
 
     private fun payload() = SemanticEmbeddingArchivePayload(
