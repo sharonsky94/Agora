@@ -7,6 +7,7 @@ import com.newoether.agora.data.local.MessageEntity
 import com.newoether.agora.model.MessageSegment
 import com.newoether.agora.model.citationRecords
 import com.newoether.agora.model.matchesCitationTitle
+import com.newoether.agora.util.SearchTextNormalization
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -90,6 +91,7 @@ internal suspend fun boundedKeywordMatches(
 ): List<String> {
     if (query.isBlank() || limit <= 0) return emptyList()
     val boundedPageSize = pageSize.coerceIn(1, 256)
+    val normalizedQuery = SearchTextNormalization.normalize(query)
     val ids = mutableListOf<String>()
     var before: KeywordSearchRow? = null
     while (true) {
@@ -104,7 +106,11 @@ internal suspend fun boundedKeywordMatches(
                 "Keyword search page did not advance its cursor"
             }
             before = row
-            if (row.directMatch || citationTitleMatches(row.toolCallJson, "", query)) {
+            if (row.directMatch ||
+                (row.eligible && normalizedQuery.isNotEmpty() &&
+                    SearchTextNormalization.normalize(row.text).contains(normalizedQuery)) ||
+                citationTitleMatches(row.toolCallJson, "", query)
+            ) {
                 ids += row.id
                 if (ids.size == limit) return ids
             }

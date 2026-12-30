@@ -17,6 +17,7 @@ import com.newoether.agora.model.terminalErrorSegment
 import com.newoether.agora.util.Constants
 import com.newoether.agora.util.DebugLog
 import com.newoether.agora.util.EmbeddingTextFormat
+import com.newoether.agora.util.SearchTextNormalization
 import com.newoether.agora.viewmodel.GenerationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -512,13 +513,14 @@ class RagToolProvider(
             DebugLog.w("AgoraVM", "GM RAG: no active embedding config")
             return@withContext emptyList()
         }
+        val normalizedQuery = SearchTextNormalization.normalize(query).ifEmpty { query }
         val queryEmbedding = if (config.type == com.newoether.agora.data.EmbeddingModelType.LOCAL) {
             if (!LlamaEngine.isModelReady(config.localFilePath)) {
                 DebugLog.w("AgoraVM", "GM RAG: local model not ready")
                 return@withContext emptyList()
             }
             LlamaEngine.computeEmbedding(
-                EmbeddingTextFormat.queryText(query, config.localFilePath),
+                EmbeddingTextFormat.queryText(normalizedQuery, config.localFilePath),
                 config.localFilePath,
             )
         } else {
@@ -529,7 +531,7 @@ class RagToolProvider(
                 return@withContext emptyList()
             }
             EmbeddingClient.computeEmbedding(
-                text = query,
+                text = normalizedQuery,
                 apiKey = apiKey,
                 model = config.remoteModelName,
                 baseUrl = config.remoteBaseUrl.ifBlank { ProviderDefaults.OPENAI_BASE_URL }
