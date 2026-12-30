@@ -42,6 +42,8 @@ data class KeywordSearchRow(
     val timestamp: Long,
     val directMatch: Boolean,
     val toolCallJson: String?,
+    val text: String = "",
+    val eligible: Boolean = false,
 )
 
 // Both ranking paths and final hydration share the same history visibility boundary.
@@ -98,6 +100,8 @@ internal const val SEMANTIC_SEARCH_FILTER = """
 // LIMIT is inside the subquery: even a miss releases the read connection after one short page.
 internal const val KEYWORD_MESSAGE_PROJECTION = """
     SELECT m.id, m.timestamp,
+        m.text AS text,
+        CASE WHEN $HISTORY_MESSAGE_ELIGIBILITY AND $KEYWORD_SEARCH_FILTER THEN 1 ELSE 0 END AS eligible,
         CASE WHEN $HISTORY_MESSAGE_ELIGIBILITY AND $KEYWORD_SEARCH_FILTER THEN
             CASE WHEN :literalQuery IS NOT NULL THEN
                 (instr(m.text, :literalQuery) > 0 OR instr(c.title, :literalQuery) > 0)
