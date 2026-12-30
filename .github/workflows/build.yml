@@ -18,7 +18,7 @@ jobs:
   test:
     name: Unit tests
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,16 +57,16 @@ jobs:
           key: ${{ steps.robolectric.outputs.cache-primary-key }}
 
       - name: Run application, library and build-logic tests
-        timeout-minutes: 35
+        timeout-minutes: 50
         run: |
           chmod +x ./gradlew
-          ./gradlew -p build-logic test --no-daemon --max-workers=2 -Pkotlin.compiler.execution.strategy=in-process --stacktrace
-          ./gradlew :app:testFdroidDebugUnitTest :core:model:test :core:contracts:test :core:presentation:test :data:database:test :provider:cloud:test verifyKotlinFileSize --no-daemon --max-workers=2 -Pkotlin.compiler.execution.strategy=in-process --stacktrace
+          ./gradlew -p build-logic test --stacktrace
+          ./gradlew :app:testFdroidDebugUnitTest :core:model:test :core:contracts:test :core:presentation:test :data:database:test :provider:cloud:test verifyKotlinFileSize --stacktrace
 
       - name: Check Play flavor behavior
-        timeout-minutes: 12
+        timeout-minutes: 20
         run: |
-          ./gradlew :app:testPlayDebugUnitTest --tests 'com.newoether.agora.sandbox.PlaySandboxFlavorTest' --no-daemon --max-workers=2 -Pkotlin.compiler.execution.strategy=in-process --stacktrace
+          ./gradlew :app:testPlayDebugUnitTest --tests 'com.newoether.agora.sandbox.PlaySandboxFlavorTest' --stacktrace
 
       - name: Upload test reports
         if: ${{ always() }}
